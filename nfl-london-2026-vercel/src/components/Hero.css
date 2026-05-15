@@ -1,0 +1,210 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__banner {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform: scale(1.06);
+  animation: heroZoom 12s ease-out forwards;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.06); }
+  to   { transform: scale(1.0); }
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10,10,10,0.25) 0%,
+    rgba(10,10,10,0.55) 40%,
+    rgba(10,10,10,0.92) 100%
+  );
+}
+
+.hero__noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 24px;
+  animation: fadeUp 1s ease both;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  animation: fadeUp 0.8s 0.1s ease both;
+  opacity: 0;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 12vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15em;
+  margin-bottom: 24px;
+  animation: fadeUp 0.8s 0.2s ease both;
+  opacity: 0;
+}
+
+.hero__title-eagles { color: var(--white); }
+.hero__title-vs {
+  font-size: 0.4em;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+  padding: 0 0.2em;
+  border: 2px solid var(--gold-dark);
+  border-radius: 2px;
+}
+.hero__title-jaguars {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero__subtitle {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--white-dim);
+  max-width: 480px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+  animation: fadeUp 0.8s 0.35s ease both;
+  opacity: 0;
+}
+
+.hero__countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 48px;
+  animation: fadeUp 0.8s 0.45s ease both;
+  opacity: 0;
+}
+
+.hero__cd-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(200, 168, 75, 0.08);
+  border: 1px solid rgba(200, 168, 75, 0.25);
+  border-radius: 4px;
+  padding: 12px 20px;
+  min-width: 72px;
+}
+
+.hero__cd-val {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  color: var(--gold-light);
+  line-height: 1;
+  animation: countdown-tick 1s ease infinite;
+}
+
+.hero__cd-label {
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  margin-top: 4px;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.55s ease both;
+  opacity: 0;
+}
+
+.hero__btn {
+  font-family: var(--font-condensed);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 36px;
+  border-radius: 2px;
+  transition: all 0.25s;
+}
+
+.hero__btn--primary {
+  background: var(--gold);
+  color: var(--black);
+  animation: pulse-gold 3s infinite 2s;
+}
+.hero__btn--primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.hero__btn--ghost {
+  background: transparent;
+  color: var(--white);
+  border: 1.5px solid rgba(245, 240, 232, 0.35);
+}
+.hero__btn--ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.hero__scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.hero__scroll-hint span {
+  display: block;
+  width: 2px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  margin: 0 auto;
+  animation: fadeIn 1s 1.5s both;
+  opacity: 0;
+}
+
+@media (max-width: 600px) {
+  .hero__title { flex-direction: column; gap: 0.05em; }
+  .hero__title-vs { font-size: 0.25em; padding: 4px 12px; }
+  .hero__cd-block { min-width: 58px; padding: 10px 12px; }
+}

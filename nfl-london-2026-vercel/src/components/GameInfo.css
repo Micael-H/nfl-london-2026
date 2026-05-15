@@ -1,0 +1,142 @@
+.gameinfo {
+  padding: 100px 24px;
+  background: var(--black-mid);
+  position: relative;
+  overflow: hidden;
+}
+
+.gameinfo::before {
+  content: 'NFL';
+  position: absolute;
+  right: -40px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-size: 28vw;
+  color: rgba(200, 168, 75, 0.025);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+.gameinfo__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.gameinfo__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  color: var(--white);
+  margin-bottom: 56px;
+  line-height: 1;
+}
+
+.gameinfo__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2px;
+}
+
+.gameinfo__card {
+  background: var(--black-soft);
+  padding: 36px 28px;
+  transition: background 0.25s;
+  border-top: 2px solid transparent;
+  transition: border-color 0.25s, background 0.25s;
+}
+
+.gameinfo__card:hover {
+  background: #1e1e1e;
+  border-top-color: var(--gold);
+}
+
+.gameinfo__icon {
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.gameinfo__card-label {
+  font-family: var(--font-condensed);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  margin-bottom: 8px;
+}
+
+.gameinfo__card-value {
+  font-family: var(--font-condensed);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.gameinfo__card-sub {
+  font-size: 0.85rem;
+  color: var(--white-dim);
+  font-weight: 300;
+}
+
+.gameinfo__banner {
+  margin-top: 48px;
+  background: linear-gradient(135deg, rgba(200,168,75,0.12), rgba(200,168,75,0.04));
+  border: 1px solid rgba(200, 168, 75, 0.25);
+  border-radius: 4px;
+  padding: 28px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.gameinfo__banner-left {
+  font-size: 0.95rem;
+  color: var(--white-dim);
+  line-height: 1.6;
+}
+
+.gameinfo__banner-tag {
+  display: inline-block;
+  background: var(--gold-dark);
+  color: var(--black);
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 2px;
+  margin-bottom: 8px;
+}
+
+.gameinfo__banner-left strong { color: var(--white); }
+
+.gameinfo__banner-link {
+  font-family: var(--font-condensed);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold-dark);
+  padding-bottom: 2px;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+.gameinfo__banner-link:hover { color: var(--gold-light); }
